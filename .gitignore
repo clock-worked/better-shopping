@@ -1,0 +1,11 @@
+# Local only: builds, notes, test probes, image sources, icons from the game
+/dist/
+/out/
+/probes/
+/tools/
+/art/
+/page_images.py
+/DESIGN.md
+/CONTEXT.md
+__pycache__/
+*.obj

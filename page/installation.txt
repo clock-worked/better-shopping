@@ -1,0 +1,12 @@
+1. Install [VISE](https://github.com/letilav0/VISE/releases/latest) (made and tested with 0.9.10) and start the game once to check that it works.
+2. Close the game.
+3. Extract the zip into the folder with your launcher's `.exe` (VODKA: the folder with `vodka.exe`; LMB: the `bin` folder). You should now have a `packages/better_shopping` folder there.
+4. Start the game, wait about half a minute, and open the map.
+
+**Update:** close the game, delete `packages/better_shopping`, then install as above.
+
+**Uninstall:** close the game and delete `packages/better_shopping`.
+
+## Not working?
+
+Open `vise.log` in the game folder. It should have the line `better_shopping: loaded`. If not, check your VISE version and that `packages/better_shopping/vise.mod.json` exists.
