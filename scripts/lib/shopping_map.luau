@@ -8,13 +8,22 @@ local Rules = require("shopping_rules")
 local Stores = require("shopping_stores")
 local StoreMap = {}
 
+local REDO_A_TICK = 5 -- Stores written again in one tick after a setting changed
+
 type Card = { words: string, shown: string? } -- the game's own description, and ours while it stands
 
 local cards: { [number]: Card } = {} -- by text label
 local reported = false
 local last_played: string? = nil
+local last_mode: Rules.Mode? = nil
+local last_checks: boolean? = nil
+local redo: number? = nil -- the next of all Stores to write again
 
-local function mark(store: Stores.Store)
+local function mark(store: Stores.Store, checks: boolean)
+    if not checks then
+        Icons.set(store, nil)
+        return
+    end
     local jason, lucia = Progress.store(store, "J"), Progress.store(store, "L")
     if jason and lucia then
         Icons.set(store, Rules.checks(jason, lucia))
@@ -76,16 +85,38 @@ local function report(found: number, highest: number)
     end
 end
 
--- played is the current character, nil when it is neither of the two.
-function StoreMap.step(dt: number, played: string?, mode: Rules.Mode)
+-- One tick's part of writing every Store again. False when there is nothing to write.
+local function redo_some(mode: Rules.Mode, checks: boolean): boolean
+    if mode ~= last_mode or checks ~= last_checks then
+        redo = if last_mode then 1 else nil -- at the start each Store is written when it is counted
+        last_mode, last_checks = mode, checks
+    end
+    local from = redo
+    if not from then
+        return false
+    end
+    for at = from, math.min(from + REDO_A_TICK - 1, #Stores.all) do
+        mark(Stores.all[at], checks)
+        write_card(Stores.all[at], mode)
+    end
+    redo = if from + REDO_A_TICK <= #Stores.all then from + REDO_A_TICK else nil
+    return true
+end
+
+-- played is the current character, nil when it is neither of the two. mode is how the cards show Progress, checks
+-- whether the icons get checkmarks.
+function StoreMap.step(dt: number, played: string?, mode: Rules.Mode, checks: boolean)
     if played and played ~= last_played then -- the game may make icons anew
         last_played = played
         Icons.search()
     end
+    if redo_some(mode, checks) then
+        return
+    end
     local counted = Progress.step(dt)
     if counted then
         for _, store in counted do
-            mark(store)
+            mark(store, checks)
             write_card(store, mode)
         end
         return

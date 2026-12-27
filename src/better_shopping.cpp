@@ -302,7 +302,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info) try
         return VISE_ERR_ALREADY_REGISTERED;
     if (!api.has_hooks())
         return VISE_ERR_NOT_SUPPORTED;
-    if (const auto status = vise::fill_info(info, "better-shopping", "1.0.0", "clock-worked"); status != VISE_OK)
+    if (const auto status = vise::fill_info(info, "better-shopping", "1.1.0", "clock-worked"); status != VISE_OK)
         return status;
     info->abi_minor = 6;
     vise_target_image_info_v1 image{};

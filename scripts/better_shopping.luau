@@ -6,11 +6,10 @@ local call = require("shopping_game")
 local Icons = require("shopping_icons")
 local Prompts = require("shopping_prompts")
 local Rules = require("shopping_rules")
+local Settings = require("shopping_settings")
 local StoreMap = require("shopping_map")
 
 local PLAYED = { [0xD058819F] = "L", [0x072B3FF4] = "J" } -- Lucia and Jason
-local rack_mode: Rules.Mode = (vise.storage.get("rack_mode") :: any) or "fraction"
-local store_mode: Rules.Mode = (vise.storage.get("store_mode") :: any) or "fraction"
 
 -- Our pictures: one and two checkmarks for text, behind names the game does not know, and two for a map icon.
 local function picture(name: string, image: string, stands_for: string | number)
@@ -36,8 +35,8 @@ vise.on_tick(function(dt: number)
     end
     local played = PLAYED[call("PLAYER::_GET_PLAYER_CHARACTER_HASH", "i32->u32", 0) or 0]
     -- one of the two a tick: a script may only do so much in one
-    if not Prompts.step(dt, played, rack_mode) then
-        StoreMap.step(dt, played, store_mode)
+    if not Prompts.step(dt, played, Settings.racks()) then
+        StoreMap.step(dt, played, Settings.cards(), Settings.map_checks())
     end
 end)
 

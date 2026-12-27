@@ -3,6 +3,8 @@
 3. Extract the zip into the folder with your launcher's `.exe` (VODKA: the folder with `vodka.exe`; LMB: the `bin` folder). You should now have a `packages/better_shopping` folder there.
 4. Start the game, wait about half a minute, and open the map.
 
+**Optional:** install [Mod Settings](https://github.com/clock-worked/mod-settings) to change this mod's settings in the pause menu. The mod works without it.
+
 **Update:** close the game, delete `packages/better_shopping`, then install as above.
 
 **Uninstall:** close the game and delete `packages/better_shopping`.

@@ -16,6 +16,14 @@ Buying every piece of clothing in GTA VI means opening the same racks again and 
 - Hover over a store to see **Jason's and Lucia's progress**, like 41/41 and 24/38
 - A checkmark on the portrait of whoever is done
 
+### Your way (optional)
+With [Mod Settings](https://github.com/clock-worked/mod-settings) installed, this mod gets a page in the pause menu:
+- **Racks:** 3/13, 23%, 10 left, or only the checkmark
+- **Store cards:** 24/36, 66%, 12 left, or off
+- **Checkmarks on the map:** on or off
+
+Without it, everything works as described above.
+
 It uses the game's own prompts, icons and cards, and updates when you buy something. Clothing, shoe and souvenir stores are covered. It never buys anything or changes your save.
 
 ## Requirements

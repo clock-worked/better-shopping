@@ -3,7 +3,8 @@
 -- An icon has no fixed number: it is searched for, and the game makes it anew at times. The game can also take every
 -- badge off an icon that stays, so what was put on is looked at again and again. Call only inside vise.on_tick.
 --
---   Icons.set(store, checks)  how many checkmarks this Store should have (0 to 2), whether or not its icon is known yet
+--   Icons.set(store, checks)  how many checkmarks this Store should have (0 to 2), whether or not its icon is known yet;
+--                             nil leaves its icon to the game
 --   Icons.step(dt)            finds icons and gives them their checkmarks
 --   Icons.search()            looks for all icons again soon, as after a change of character
 --   Icons.restore()           the game's own icons again
@@ -93,11 +94,24 @@ local function search(from: number)
     end
 end
 
-function Icons.set(store: Stores.Store, checks: number)
+-- Takes off what we put on an icon.
+local function clear(icon: number)
+    local checks = marks[icon]
+    if checks and checks > 0 and place_of(icon) == icons[icon] then
+        call("MAP::BLIP_REMOVE_MODIFIER", "i32,u32->b", icon, MODIFIERS[checks])
+    end
+    marks[icon] = nil
+end
+
+function Icons.set(store: Stores.Store, checks: number?)
     wanted[store.place] = checks
     for icon, place in icons do
-        if place == store.place then
+        if place ~= store.place then
+            continue
+        elseif checks then
             apply(icon, place)
+        else
+            clear(icon)
         end
     end
 end
@@ -136,12 +150,9 @@ function Icons.found(): (number?, number?)
 end
 
 function Icons.restore()
-    for icon, checks in marks do
-        if checks > 0 and place_of(icon) == icons[icon] then
-            call("MAP::BLIP_REMOVE_MODIFIER", "i32,u32->b", icon, MODIFIERS[checks])
-        end
+    for icon in table.clone(marks) do
+        clear(icon)
     end
-    table.clear(marks)
 end
 
 return Icons

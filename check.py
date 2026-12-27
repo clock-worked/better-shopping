@@ -23,7 +23,7 @@ OUT = ROOT / "out"
 LUAU = ROOT.parent / "atm-mod/tools/luau.exe"
 COMPILE = ROOT.parent / "atm-mod/tools/luau-compile.exe"
 SCRIPTS = [ROOT / "scripts/better_shopping.luau", *sorted((ROOT / "scripts/lib").glob("*.luau"))]
-TESTS = ["shopping_rules_test", "shopping_icons_test"]
+TESTS = ["shopping_rules_test", "shopping_icons_test", "shopping_settings_test"]
 
 
 def run(*command, cwd=ROOT, limit=300):

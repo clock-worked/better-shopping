@@ -79,7 +79,8 @@ Already have packages/better_shopping? Delete that folder first. Use only one of
 Restart the game after installing. After loading, give it about half a minute to count everything.
 
 Uninstall by hand: delete plugins/better-shopping.asi, and in scripts every file that starts with
-better_shopping, and in scripts/lib every file that starts with shopping_.
+better_shopping, and in scripts/lib every file that starts with shopping_. Leave scripts/lib/mod_settings.luau
+there if another mod uses it.
 """
 loose = {
     "plugins/better-shopping.asi": plugin,

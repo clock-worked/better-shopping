@@ -22,6 +22,16 @@ Buying every piece of clothing in GTA VI means opening the same racks again and 
 - Hover over a store to see **Jason's and Lucia's progress**, like 41/41 and 24/38
 - A checkmark on the portrait of whoever is done
 
+#### Your way (optional)
+With [Mod Settings](https://github.com/clock-worked/mod-settings) installed, this mod gets a page in the pause menu:
+- **Racks:** 3/13, 23%, 10 left, or only the checkmark
+- **Store cards:** 24/36, 66%, 12 left, or off
+- **Checkmarks on the map:** on or off
+
+Without it, everything works as described above.
+
+![The settings page](docs/images/settings.jpg)
+
 It uses the game's own prompts, icons and cards, and updates when you buy something. Clothing, shoe and souvenir stores are covered. It never buys anything or changes your save.
 
 ## Requirements
@@ -44,6 +54,8 @@ It uses the game's own prompts, icons and cards, and updates when you buy someth
 2. Close the game.
 3. Extract the zip into the folder with your launcher's `.exe` (VODKA: the folder with `vodka.exe`; LMB: the `bin` folder). You should now have a `packages/better_shopping` folder there.
 4. Start the game, wait about half a minute, and open the map.
+
+**Optional:** install [Mod Settings](https://github.com/clock-worked/mod-settings) to change this mod's settings in the pause menu. The mod works without it.
 
 **Update:** close the game, delete `packages/better_shopping`, then install as above.
 

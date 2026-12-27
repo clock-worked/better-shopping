@@ -1,3 +1,11 @@
+1.1.0
+- New settings page in the pause menu, if you also have Mod Settings (optional)
+- Choose how progress is shown on racks: 3/13, 23%, 10 left, or only the checkmark
+- Choose how it is shown on store cards: 24/36, 66%, 12 left, or off
+- Turn the checkmarks on the map on or off
+- Without Mod Settings nothing changes
+- Updating: close the game, delete packages/better_shopping, then extract the new version
+
 1.0.0
 First public release.
 - Racks in clothing, shoe and souvenir stores show how much of them you own

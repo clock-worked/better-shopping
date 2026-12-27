@@ -73,6 +73,15 @@ pass(40)
 same("another icon after a change of character", shown(30000), "2")
 same("icons at the end", Icons.found(), 6)
 
+Icons.set(both, nil) -- the player wants no checkmarks
+same("off", shown(1001) .. shown(20000), "")
+map[1001].badges[ONE] = true -- the game's own checkmark, now left alone
+pass(5)
+same("the game's own stays", shown(1001), "1")
+map[1001].badges = {}
+Icons.set(both, 2)
+same("on again", shown(1001) .. shown(20000), "22")
+
 Icons.restore()
 for number in map do
     same("restored " .. number, shown(number), "")
