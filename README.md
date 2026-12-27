@@ -2,6 +2,8 @@
 
 GTA VI single-player mod (runs through [VISE](https://github.com/letilav0/VISE)).
 
+**Author:** clock-worked. ViceMods verification: `VM-SXF95N`
+
 ![Better Shopping](docs/images/thumbnail.jpg)
 
 Buying every piece of clothing in GTA VI means opening the same racks again and again to see what you missed. **Better Shopping** shows it before you open anything: on the rack, on the map and on the store's card.
